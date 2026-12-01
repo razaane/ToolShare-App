@@ -16,4 +16,20 @@ api.interceptors.request.use((config)=>{
     return config               
 })
 
+api.interceptors.response.use(
+    (response)=>{
+        return response;
+    },
+    (error) => {
+    const status = error.response?.status
+
+    const message =
+      error.response?.data?.message || error.message
+
+    const apiError = new Error(message)
+    apiError.status = status
+
+    return Promise.reject(apiError)
+  }
+)
 export default api
